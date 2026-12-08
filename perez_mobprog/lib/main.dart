@@ -16,7 +16,7 @@ class PerezFacebook extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'JacoBook',
+          title: 'DoomBook',
           initialRoute: '/home',
           routes: {
             '/home': (context) => const HomeScreen(),

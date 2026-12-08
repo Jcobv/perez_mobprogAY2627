@@ -4,6 +4,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
+ImageProvider smartImage(String? p) {
+  if (p == null || p.trim().isEmpty) {
+    return const AssetImage('assets/images/Papoy.jpg');
+  }
+  return p.startsWith('http')
+      ? NetworkImage(p)
+      : AssetImage(p) as ImageProvider;
+}
+
 class NewsFeedCard extends StatelessWidget {
   final String userName;
   final String postContent;
@@ -38,9 +47,7 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: ScreenUtil().setSp(15),
-                  backgroundImage: AssetImage(
-                    profileImagePath ?? 'assets/images/Papoy.jpg',
-                  ),
+                  backgroundImage: smartImage(profileImagePath),
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
@@ -84,19 +91,11 @@ class NewsFeedCard extends StatelessWidget {
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
             hasImage
-                ? (imagePath != null
-                      ? Image.asset(
-                          imagePath!,
-                          width: double.infinity,
-                          height: ScreenUtil().setHeight(180),
-                          fit: BoxFit.cover,
-                        )
-                      : Image.network(
-                          'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-                          width: double.infinity,
-                          height: ScreenUtil().setHeight(180),
-                          fit: BoxFit.cover,
-                        ))
+                ? Image(
+                    image: smartImage(imagePath),
+                    width: double.infinity,
+                    fit: BoxFit.fitWidth,
+                  )
                 : const SizedBox.shrink(),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -122,9 +121,7 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: ScreenUtil().setSp(15),
-                  backgroundImage: AssetImage(
-                    profileImagePath ?? 'assets/images/Papoy.jpg',
-                  ),
+                  backgroundImage: smartImage(profileImagePath),
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
@@ -181,6 +178,99 @@ class ActionButton extends StatelessWidget {
         text: label,
         fontSize: ScreenUtil().setSp(12),
         color: FB_DARK_PRIMARY,
+      ),
+    );
+  }
+}
+
+class PostCard extends StatelessWidget {
+  final String userName, postContent, date, profileImageUrl;
+  final int numOfLikes;
+  final String? imageUrl;
+
+  const PostCard({
+    super.key,
+    required this.userName,
+    required this.postContent,
+    required this.date,
+    required this.profileImageUrl,
+    this.numOfLikes = 0,
+    this.imageUrl,
+  });
+
+  ImageProvider _img(String p) =>
+      p.startsWith('http') ? NetworkImage(p) : AssetImage(p) as ImageProvider;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: EdgeInsets.all(ScreenUtil().setSp(10)),
+      child: Padding(
+        padding: EdgeInsets.all(ScreenUtil().setSp(10)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                CircleAvatar(
+                  radius: ScreenUtil().setSp(15),
+                  backgroundImage: _img(profileImageUrl),
+                ),
+                SizedBox(width: ScreenUtil().setWidth(10)),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomText(
+                      text: userName,
+                      fontSize: ScreenUtil().setSp(15),
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    CustomText(
+                      text: date,
+                      fontSize: ScreenUtil().setSp(12),
+                      color: Colors.grey,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            SizedBox(height: ScreenUtil().setHeight(5)),
+            CustomText(
+              text: postContent,
+              fontSize: ScreenUtil().setSp(12),
+              color: Colors.black,
+            ),
+            SizedBox(height: ScreenUtil().setHeight(5)),
+            if (imageUrl != null)
+              Image(
+                image: _img(imageUrl!),
+                width: double.infinity,
+                height: ScreenUtil().setHeight(180),
+                fit: BoxFit.cover,
+              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                ActionButton(
+                  icon: Icons.thumb_up,
+                  label: numOfLikes.toString(),
+                  onPressed: () {},
+                ),
+                ActionButton(
+                  icon: Icons.comment,
+                  label: 'Comment',
+                  onPressed: () {},
+                ),
+                ActionButton(
+                  icon: Icons.redo,
+                  label: 'Share',
+                  onPressed: () {},
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

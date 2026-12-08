@@ -1,5 +1,7 @@
 import '../screens/notification_screen.dart';
 
+import 'profile_screen.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,7 +19,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
-  final List<String> _titles = ['JacoBook', 'Notifications', 'Profile'];
+  final List<String> _titles = ['DoomBook', 'Notifications', 'Profile'];
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsFeedScreen(), NotificationScreen()],
+        children: const <Widget>[NewsFeedScreen(), NotificationScreen(), ProfileScreen()],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
